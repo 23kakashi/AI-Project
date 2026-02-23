@@ -1,72 +1,155 @@
-🛡️ Autonomous Agentic RAG & MCP System
-An advanced, local-first AI ecosystem running on Windows 11 (via WSL2). This project leverages Llama 3.2 to create an agent that doesn't just chat, but thinks, searches private data, performs math, and monitors system hardware.
+# 🛡️ Autonomous Agentic RAG & MCP System
 
-🏗️ System Architecture
-The system is built on a modular "Brain-Memory-Tool" architecture:
+An advanced, **local-first AI ecosystem** running on **Windows 11 (via WSL2)**.
 
-The Brain: Ollama running Llama 3.2 (3B) inside WSL2.
+This project leverages **Llama 3.2** to create an agent that doesn’t just chat — it:
 
-The Memory: ChromaDB Vector Store with Nomic-Embed-Text for semantic search (RAG).
+- 🧠 Thinks and self-corrects  
+- 🔎 Searches private data (RAG)  
+- 🧮 Performs mathematical reasoning  
+- 🖥️ Monitors system hardware  
 
-The Tools: Custom Python functions for mathematical logic.
+---
 
-The Bridge: Model Context Protocol (MCP) to access Windows/Linux system stats.
+## 🏗️ System Architecture
 
-The Orchestrator: LangGraph to manage multi-agent loops and self-correction.
+The system follows a modular **Brain–Memory–Tool** architecture:
 
-📁 Project Structure
-1_ingest.py: Cleans the vector DB and embeds notes.txt.
+### 🧠 The Brain
+- Ollama running Llama 3.2 (3B) inside WSL2
 
-5_agentic_rag.py: The main Agentic loop with tool-calling and RAG.
+### 🗂️ The Memory
+- ChromaDB vector store  
+- Nomic-Embed-Text embeddings  
+- Enables semantic search (RAG)
 
-mcp_server.py: The MCP server exposing system hardware stats.
+### 🛠️ The Tools
+- Custom Python functions for mathematical logic
 
-8_autonomous_monitor.py: A multi-agent loop that uses MCP to flag high RAM usage.
+### 🌉 The Bridge
+- Model Context Protocol (MCP)  
+- Access to Windows/Linux system stats
 
-notes.txt: Your private knowledge base.
+### 🔁 The Orchestrator
+- LangGraph  
+- Manages multi-agent loops and self-correction
 
-🚀 Installation & Setup
-1. Environment Prep
-Bash
+---
+
+## 📁 Project Structure
+
+```
+.
+├── 1_ingest.py               # Cleans vector DB and embeds notes.txt
+├── 5_agentic_rag.py          # Main agentic loop with tool-calling + RAG
+├── mcp_server.py             # MCP server exposing hardware stats
+├── 8_autonomous_monitor.py   # Multi-agent RAM monitoring loop
+└── notes.txt                 # Private knowledge base
+```
+
+---
+
+## 🚀 Installation & Setup
+
+### 1️⃣ Environment Preparation
+
+```bash
 # Start WSL and navigate to project
 cd ~/ai-project
 
-# Activate Virtual Environment
+# Activate virtual environment
 source venv/bin/activate
 
 # Ensure Ollama is running
 ollama serve
-2. Install Dependencies
-Bash
+```
+
+### 2️⃣ Install Dependencies
+
+```bash
 pip install langchain-ollama langchain-chroma langchain-core \
             langgraph mcp psutil pypdf shutil
-3. Build the Memory
-Edit notes.txt with your private data, then run:
+```
 
-Bash
+### 3️⃣ Build the Memory (RAG Index)
+
+1. Edit `notes.txt` with your private data  
+2. Run:
+
+```bash
 python3 1_ingest.py
-4. Run the Agents
-For Knowledge/Math Tasks: python3 5_agentic_rag.py
+```
 
-For Hardware Monitoring: python3 8_autonomous_monitor.py
+### 4️⃣ Run the Agents
 
-⚡ Hardware Optimization (Important)
-Running local LLMs within WSL2 can be resource-intensive (vmmemWSL may consume ~7GB+ RAM).
+#### 🧠 Knowledge / Math Tasks
 
-To Reclaim RAM:
-In Windows PowerShell (not WSL), run:
+```bash
+python3 5_agentic_rag.py
+```
 
-PowerShell
+#### 🖥️ Hardware Monitoring
+
+```bash
+python3 8_autonomous_monitor.py
+```
+
+---
+
+## ⚡ Hardware Optimization (Important)
+
+Running local LLMs inside WSL2 can be resource-intensive  
+(`vmmemWSL` may consume ~7GB+ RAM).
+
+### 🔄 Reclaim RAM
+
+Run in **Windows PowerShell (not WSL)**:
+
+```powershell
 wsl --shutdown
-To Limit RAM Usage:
-Create a .wslconfig file in your Windows User folder (C:\Users\YourName\) to cap memory:
+```
 
-Ini, TOML
+### 🧱 Limit RAM Usage
+
+Create a `.wslconfig` file in:
+
+```
+C:\Users\YourName\
+```
+
+Add:
+
+```ini
 [wsl2]
 memory=4GB
-🧠 Key Logic Lessons
-Prompt Overrides: Small models like Llama 3.2 require "System Directives" to trust RAG data over their pre-trained safety guardrails.
+```
 
-Data Cleaning: Removing words like "fictional" from your source text prevents the LLM from refusing to perform logic on the data.
+Then restart WSL.
 
-MCP vs Custom Tools: MCP provides a standardized way to share tools across different AI clients (like Claude Desktop).
+---
+
+## 🧠 Key Logic Lessons
+
+### 1️⃣ Prompt Overrides
+Small models like Llama 3.2 require strong **System Directives** to:
+- Trust RAG data  
+- Override pre-trained safety guardrails when appropriate  
+
+### 2️⃣ Data Cleaning
+Removing words like `"fictional"` from source text prevents the LLM from:
+- Refusing logical reasoning  
+- Misclassifying structured data  
+
+### 3️⃣ MCP vs Custom Tools
+- **Custom Tools** → Project-specific logic  
+- **MCP** → Standardized tool-sharing across AI clients  
+
+---
+
+## 🎯 What This Project Demonstrates
+
+- Agentic RAG pipelines  
+- Tool-calling LLM architecture  
+- Multi-agent self-correction loops  
+- Local-first AI system design  
+- Hardware-aware AI monitoring  
