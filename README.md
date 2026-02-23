@@ -1,4 +1,5 @@
-# 🛡️ Autonomous Agentic RAG & MCP System
+# 🛡️ Autonomous 
+gentic RAG & MCP System
 
 An advanced, **local-first AI ecosystem** running on **Windows 11 (via WSL2)**.
 
@@ -8,6 +9,8 @@ This project leverages **Llama 3.2** to create an agent that doesn’t just chat
 - 🔎 Searches private data (RAG)  
 - 🧮 Performs mathematical reasoning  
 - 🖥️ Monitors system hardware  
+
+A<img width="1275" height="1022" alt="Screenshot 2026-02-23 142428" src="https://github.com/user-attachments/assets/14f06795-9637-443f-b91e-0ea8eea19ba6" />
 
 ---
 
